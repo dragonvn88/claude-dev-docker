@@ -13,4 +13,5 @@ services:
       - "${SSH_PORT:-2222}:22"
     volumes:
       - ./projects:/home/${DEV_USER:-dev}/projects
+      - ./claude-data:/home/${DEV_USER:-dev}/.claude
     restart: unless-stopped
