@@ -1,0 +1,16 @@
+services:
+  claude-dev:
+    build:
+      context: .
+      args:
+        AUTH_METHOD: ${AUTH_METHOD:-key}
+        DEV_USER: ${DEV_USER:-dev}
+        DEV_PASSWORD: ${DEV_PASSWORD:-}
+        SSH_PUBLIC_KEY: ${SSH_PUBLIC_KEY:-}
+    image: claude-dev:latest
+    container_name: claude-dev
+    ports:
+      - "${SSH_PORT:-2222}:22"
+    volumes:
+      - ./projects:/home/${DEV_USER:-dev}/projects
+    restart: unless-stopped

@@ -1,0 +1,16 @@
+# Dán nội dung này vào file SSH config của VS Code
+# Windows : C:\Users\<tên_user>\.ssh\config
+# Linux   : ~/.ssh/config
+
+# --- Dùng SSH Key (khuyến nghị) ---
+Host claude-vps
+    HostName <IP_VPS>
+    Port 2222
+    User dev
+    IdentityFile ~/.ssh/id_rsa
+
+# --- Dùng Password ---
+# Host claude-vps
+#     HostName <IP_VPS>
+#     Port 2222
+#     User dev
